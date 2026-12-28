@@ -497,7 +497,11 @@ export async function maybeRewardReferral(params: {
   }
   const qualifyingAmount = dec(params.qualifyingAmount).mul(qualifyingRate);
   if (!qualifyingAmount.gt(0)) return;
-  if (qualifyingAmount.lt(minimum)) return;
+  const minimumAmount = dec(minimum);
+  if (!Number.isFinite(minimumAmount.toNumber()) || minimumAmount.isNegative()) {
+    throw new Error("Referral qualifying minimum is invalid.");
+  }
+  if (qualifyingAmount.lt(minimumAmount)) return;
   const rewardInBaseCurrency = calculateReferralRewardAmount(
     qualifyingAmount.toString(),
     flatReward,

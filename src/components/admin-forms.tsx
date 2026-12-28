@@ -607,7 +607,13 @@ export function BlogForm({ post }: { post?: { id: string; title: string; excerpt
 /* ---------- Settings ---------- */
 function settingsLabel(key: string): string {
   const match = /^payment_(paystack|nowpayments|flutterwave|monnify)_(status|min_amount|max_amount|currencies)$/.exec(key);
-  if (!match) return key.replace(/_/g, " ");
+  const referralLabels: Record<string, string> = {
+    referral_min_qualifying: "referral qualifying trade minimum (default currency)",
+    referral_reward_flat: "referral flat reward (default currency)",
+    referral_reward_percent: "referral reward percentage",
+    referral_reward_cap: "referral maximum reward (default currency)",
+  };
+  if (!match) return referralLabels[key] ?? key.replace(/_/g, " ");
 
   const provider = match[1] === "paystack"
     ? "Paystack"
@@ -657,8 +663,8 @@ export function SettingsForm({ groups }: { groups: Record<string, { key: string;
                 ) : (
                   <input
                     name={row.key}
-                    type={/^payment_(paystack|nowpayments|flutterwave|monnify)_(min|max)_amount$/.test(row.key) ? "number" : "text"}
-                    min="0.01"
+                    type={/^payment_(paystack|nowpayments|flutterwave|monnify)_(min|max)_amount$/.test(row.key) || /^referral_(min_qualifying|reward_(flat|percent|cap))$/.test(row.key) ? "number" : "text"}
+                    min={row.key.startsWith("referral_") ? "0" : "0.01"}
                     step="0.01"
                     defaultValue={row.value}
                     className="input-field"

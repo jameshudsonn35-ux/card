@@ -3,7 +3,7 @@ import { BadgeCheck, Clock3, Coins, Gift, Link2, Sparkles, Users, Wallet } from 
 import { requireUser } from "@/lib/auth";
 import { db } from "@/db";
 import { referralCodes, referrals, referralRewards, users } from "@/db/schema";
-import { PageHeader, Card, EmptyState } from "@/components/ui";
+import { PageHeader, Card, DarkPanel, EmptyState } from "@/components/ui";
 import { formatDateTime, formatMoney } from "@/lib/core";
 import { CopyButton } from "@/components/copy-button";
 import { getSetting } from "@/lib/quotes";
@@ -69,43 +69,40 @@ export default async function ReferralsPage() {
       />
 
       <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-        <Card className="relative overflow-hidden border-ink bg-ink text-cream">
-          <div className="grain absolute inset-0 opacity-25" />
-          <div className="relative">
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
-              <Gift className="size-5" />
-            </div>
-            <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-primary">Share the CardNova experience</p>
-            <h2 className="mt-2 max-w-lg font-display text-2xl font-semibold sm:text-3xl">
-              Invite friends. Get rewarded.
-            </h2>
-            <p className="mt-2 max-w-lg text-sm leading-relaxed text-cream/65">
-              Your friend signs up with your code. Once their first qualifying buy or approved sale is complete,
-              your reward is credited to your wallet.
-            </p>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-              <div className="min-w-0">
-                <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-cream/50">Your referral code</p>
-                <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-cream/10 bg-cream/[0.06] px-4">
-                  <code className="truncate font-mono text-xl font-bold tracking-[0.16em] text-cream">
-                    {codeValue || "Not available"}
-                  </code>
-                  {codeValue && <CopyButton text={codeValue} label="Copy code" />}
-                </div>
-              </div>
-              {referralLink && (
-                <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-cream/10 bg-cream/[0.06] px-4 py-3 sm:min-h-14 sm:min-w-52">
-                  <div className="min-w-0">
-                    <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-cream/45">Invite link</p>
-                    <p className="truncate text-sm font-medium text-cream/85">{referralLink}</p>
-                  </div>
-                  <CopyButton text={referralLink} label="Copy" small />
-                </div>
-              )}
-            </div>
+        <DarkPanel className="rounded-2xl border border-white/10 p-5 shadow-sm sm:p-6">
+          <div className="flex size-11 items-center justify-center rounded-2xl bg-primary/15 text-primary">
+            <Gift className="size-5" />
           </div>
-        </Card>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-primary">Share the CardNova experience</p>
+          <h2 className="mt-2 max-w-lg font-display text-2xl font-semibold sm:text-3xl">
+            Invite friends. Get rewarded.
+          </h2>
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-cream/65">
+            Your friend signs up with your code. Once their first qualifying buy or approved sale is complete,
+            your reward is credited to your wallet.
+          </p>
+
+          <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:items-end">
+            <div className="min-w-0">
+              <p className="mb-2 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-cream/50">Your referral code</p>
+              <div className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-cream/10 bg-cream/[0.06] px-4">
+                <code className="min-w-0 flex-1 truncate font-mono text-lg font-bold tracking-[0.12em] text-cream">
+                  {codeValue || "Not available"}
+                </code>
+                {codeValue && <CopyButton text={codeValue} label="Copy code" small />}
+              </div>
+            </div>
+            {referralLink && (
+              <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-cream/10 bg-cream/[0.06] px-4 py-3 sm:min-h-14 sm:min-w-52">
+                <div className="min-w-0">
+                  <p className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-cream/45">Invite link</p>
+                  <p className="truncate text-sm font-medium text-cream/85">{referralLink}</p>
+                </div>
+                <CopyButton text={referralLink} label="Copy" small />
+              </div>
+            )}
+          </div>
+        </DarkPanel>
 
         <Card className="flex flex-col justify-between">
           <div>

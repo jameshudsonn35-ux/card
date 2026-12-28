@@ -19,6 +19,7 @@ export function calculateReferralRewardAmount(
     || !qualifying.gt(0)
     || flat.lt(0)
     || percent.lt(0)
+    || (flat.isZero() && percent.isZero())
     || !cap.gt(0)
   ) {
     throw new Error("Referral reward settings or qualifying amount are invalid.");
